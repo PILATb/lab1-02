@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Склеиваем картинки</title>
+</head>
+<body>
+    <h1>Склейка картинок</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        {{ form.hidden_tag() }}
+
+        <p>Добавить первое изображение:</p>
+        <input type="file" name="image1" required><br><br>
+
+        <p>Добавить второе изображение:</p>
+        <input type="file" name="image2" required><br><br>
+
+        <p>Выбрать тип склейки:</p>
+        <select name="merge_type">
+            <option value="vertical">Вертикальный</option>
+            <option value="horizontal">Горизонтальный</option>
+        </select><br><br>
+
+        <hr>
+        {{ form.recaptcha }}
+        <hr>
+
+        <input type="submit" value="Склеить картинки"><br><br>
+
+        {% if error %}
+            <p style="color:red;">{{ error }}</p>
+        {% endif %}
+    </form>
+
+    <p>Новое изображение</p>
+    {% if request.method == 'POST' %}
+        <img src="{{ url_for('send_static', path='merged_image.jpg') }}"
+             style="max-width:600px;"><br><br>
+    {% endif %}
+
+    <h2>Распределение цветов первого изображения</h2>
+    {% if request.method == 'POST' %}
+        <img src="{{ url_for('send_static', path='color_distribution_orig1.jpg') }}"
+             style="max-width:500px;">
+    {% else %}
+        <p>исходная гистограмма 1</p>
+    {% endif %}
+
+    <h2>Распределение цветов второго изображения</h2>
+    {% if request.method == 'POST' %}
+        <img src="{{ url_for('send_static', path='color_distribution_orig2.jpg') }}"
+             style="max-width:500px;">
+    {% else %}
+        <p>исходная гистограмма 2</p>
+    {% endif %}
+
+    <h2>Распределение цветов нового изображения</h2>
+    {% if request.method == 'POST' %}
+        <img src="{{ url_for('send_static', path='color_distribution_merged.jpg') }}"
+             style="max-width:500px;">
+    {% else %}
+        <p>новая гистограмма</p>
+    {% endif %}
+
+</body>
+</html>
